@@ -2,26 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #111827; /* Gray 900 */
+    
+    /* Primary Blue - Luxury/Medical vibe */
+    --primary: #0284c7; /* Sky 600 */
+    --primary-hover: #0369a1; /* Sky 700 */
+    --primary-foreground: #ffffff;
+    
+    /* Secondary/Accent */
+    --secondary: #e0f2fe; /* Sky 100 */
+    --secondary-foreground: #0284c7;
+    
+    /* Muted */
+    --muted: #f3f4f6; /* Gray 100 */
+    --muted-foreground: #6b7280; /* Gray 500 */
+    
+    --border: #e5e7eb; /* Gray 200 */
+    --ring: #38bdf8; /* Sky 400 */
+    
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: #0f172a; /* Slate 900 */
+    --foreground: #f8fafc; /* Slate 50 */
+    
+    --primary: #38bdf8; /* Sky 400 */
+    --primary-hover: #7dd3fc; /* Sky 300 */
+    --primary-foreground: #022c22;
+    
+    --secondary: #1e293b; /* Slate 800 */
+    --secondary-foreground: #f8fafc;
+    
+    --muted: #1e293b; /* Slate 800 */
+    --muted-foreground: #94a3b8; /* Slate 400 */
+    
+    --border: #334155; /* Slate 700 */
+    --ring: #0ea5e9; /* Sky 500 */
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary selection:text-primary-foreground;
+    scroll-behavior: smooth;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .glass {
+    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-white/20 dark:border-slate-800/50 shadow-glass;
+  }
+  .glass-card {
+    @apply bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-glass-hover transition-all duration-300;
   }
 }
